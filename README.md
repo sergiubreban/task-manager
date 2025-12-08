@@ -48,6 +48,7 @@ npm run dev
 - **Animations**: Add smoother transitions and micro-interactions
 - **Testing**: Add comprehensive unit and integration tests
 - **Optimistic Updates**: Better loading states and error handling
+- **Internationalization**: Add support for multiple languages
 
 ## Approximate Time Spent
 
