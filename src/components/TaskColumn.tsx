@@ -5,22 +5,17 @@ interface TaskColumnProps {
   title: string;
   status: TaskStatus;
   tasks: Task[];
+  colorClass: string;
   onStatusChange: (taskId: string, newStatus: TaskStatus) => void;
   onDelete: (taskId: string) => void;
 }
 
-export default function TaskColumn({ title, status, tasks, onStatusChange, onDelete }: TaskColumnProps) {
+export default function TaskColumn({ title, status, tasks, colorClass, onStatusChange, onDelete }: TaskColumnProps) {
   const filteredTasks = tasks.filter(task => task.status === status);
-
-  const columnColors = {
-    todo: 'bg-gray-800 border-gray-700',
-    'in-progress': 'bg-blue-950 border-blue-800',
-    done: 'bg-green-950 border-green-800',
-  };
 
   return (
     <div className="flex-1">
-      <div className={`rounded-lg border-2 ${columnColors[status]} p-4 h-full`}>
+      <div className={`rounded-lg border-2 ${colorClass} p-4 h-full`}>
         <div className="mb-4">
           <h2 className="text-xl font-bold text-gray-100 mb-1">{title}</h2>
           <span className="text-sm text-gray-400">

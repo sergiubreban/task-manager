@@ -40,7 +40,7 @@ export async function PATCH(
       );
     }
 
-    if (body.status !== undefined && !['todo', 'in-progress', 'done'].includes(body.status)) {
+    if (body.status !== undefined && !['todo', 'in_progress', 'done'].includes(body.status)) {
       return NextResponse.json(
         { error: 'Invalid status value' },
         { status: 400 }
@@ -64,7 +64,8 @@ export async function PATCH(
     }
 
     return NextResponse.json(updatedTask);
-  } catch {
+  } catch (error) {
+    console.error('Error updating task:', error);
     return NextResponse.json(
       { error: 'Failed to update task' },
       { status: 500 }
@@ -101,7 +102,8 @@ export async function DELETE(
       { message: 'Task deleted successfully' },
       { status: 200 }
     );
-  } catch {
+  } catch (error) {
+    console.error('Error deleting task:', error);
     return NextResponse.json(
       { error: 'Failed to delete task' },
       { status: 500 }

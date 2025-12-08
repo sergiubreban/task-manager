@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { TaskStatus, TaskPriority, CreateTaskInput } from '@/types/task';
+import { STATUS_OPTIONS, PRIORITY_OPTIONS } from '@/lib/constants';
 import Modal from './Modal';
 
 interface CreateTaskFormProps {
@@ -121,9 +122,11 @@ export default function CreateTaskForm({ onTaskCreated }: CreateTaskFormProps) {
                   onChange={(e) => setFormData({ ...formData, priority: e.target.value as TaskPriority })}
                   className="w-full px-3 py-2 bg-gray-700 border border-gray-600 text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-500"
                 >
-                  <option value="low">Low</option>
-                  <option value="medium">Medium</option>
-                  <option value="high">High</option>
+                  {PRIORITY_OPTIONS.map(option => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
                 </select>
               </div>
 
@@ -137,9 +140,11 @@ export default function CreateTaskForm({ onTaskCreated }: CreateTaskFormProps) {
                   onChange={(e) => setFormData({ ...formData, status: e.target.value as TaskStatus })}
                   className="w-full px-3 py-2 bg-gray-700 border border-gray-600 text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-500"
                 >
-                  <option value="todo">To Do</option>
-                  <option value="in-progress">In Progress</option>
-                  <option value="done">Done</option>
+                  {STATUS_OPTIONS.map(option => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
                 </select>
               </div>
             </div>

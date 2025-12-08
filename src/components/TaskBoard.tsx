@@ -1,7 +1,8 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { Task, TaskStatus } from '@/types/task';
+import { TASK_COLUMNS } from '@/lib/constants';
 import TaskColumn from './TaskColumn';
 import CreateTaskForm from './CreateTaskForm';
 import Loading from './Loading';
@@ -40,6 +41,14 @@ export default function TaskBoard() {
   }, []);
 
   const handleStatusChange = async (taskId: string, newStatus: TaskStatus) => {
+    // Optimistic update: immediately update UI
+    const previousTasks = [...tasks];
+    setTasks(prevTasks =>
+      prevTasks.map(task =>
+        task.id === taskId ? { ...task, status: newStatus } : task
+      )
+    );
+
     try {
       const response = await fetch(`/api/tasks/${taskId}`, {
         method: 'PATCH',
@@ -53,8 +62,11 @@ export default function TaskBoard() {
         throw new Error('Failed to update task');
       }
 
+      // Fetch latest data to ensure consistency
       await fetchTasks();
     } catch (err) {
+      // Revert optimistic update on error
+      setTasks(previousTasks);
       setError(err instanceof Error ? err.message : 'Failed to update task');
     }
   };
@@ -91,9 +103,12 @@ export default function TaskBoard() {
     setTaskToDelete(null);
   };
 
-  const filteredTasks = tasks.filter(task =>
-    task.title.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  // Memoize filtered tasks to avoid recalculation on every render
+  const filteredTasks = useMemo(() => {
+    return tasks.filter(task =>
+      task.title.toLowerCase().includes(searchQuery.toLowerCase())
+    );
+  }, [tasks, searchQuery]);
 
   if (isLoading) {
     return <Loading />;
@@ -132,27 +147,17 @@ export default function TaskBoard() {
         </div>
 
         <div className="flex gap-6 flex-wrap lg:flex-nowrap">
-          <TaskColumn
-            title="To Do"
-            status="todo"
-            tasks={filteredTasks}
-            onStatusChange={handleStatusChange}
-            onDelete={handleDeleteClick}
-          />
-          <TaskColumn
-            title="In Progress"
-            status="in-progress"
-            tasks={filteredTasks}
-            onStatusChange={handleStatusChange}
-            onDelete={handleDeleteClick}
-          />
-          <TaskColumn
-            title="Done"
-            status="done"
-            tasks={filteredTasks}
-            onStatusChange={handleStatusChange}
-            onDelete={handleDeleteClick}
-          />
+          {TASK_COLUMNS.map(column => (
+            <TaskColumn
+              key={column.status}
+              title={column.title}
+              status={column.status}
+              colorClass={column.colorClass}
+              tasks={filteredTasks}
+              onStatusChange={handleStatusChange}
+              onDelete={handleDeleteClick}
+            />
+          ))}
         </div>
       </div>
 
