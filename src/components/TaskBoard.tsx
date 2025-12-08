@@ -6,11 +6,14 @@ import TaskColumn from './TaskColumn';
 import CreateTaskForm from './CreateTaskForm';
 import Loading from './Loading';
 import ErrorState from './ErrorState';
+import ConfirmDialog from './ConfirmDialog';
 
 export default function TaskBoard() {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState('');
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+  const [taskToDelete, setTaskToDelete] = useState<string | null>(null);
 
   const fetchTasks = async () => {
     try {
@@ -55,6 +58,38 @@ export default function TaskBoard() {
     }
   };
 
+  const handleDeleteClick = (taskId: string) => {
+    setTaskToDelete(taskId);
+    setDeleteDialogOpen(true);
+  };
+
+  const handleDeleteConfirm = async () => {
+    if (!taskToDelete) return;
+
+    try {
+      const response = await fetch(`/api/tasks/${taskToDelete}`, {
+        method: 'DELETE',
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to delete task');
+      }
+
+      await fetchTasks();
+      setDeleteDialogOpen(false);
+      setTaskToDelete(null);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to delete task');
+      setDeleteDialogOpen(false);
+      setTaskToDelete(null);
+    }
+  };
+
+  const handleDeleteCancel = () => {
+    setDeleteDialogOpen(false);
+    setTaskToDelete(null);
+  };
+
   if (isLoading) {
     return <Loading />;
   }
@@ -81,21 +116,34 @@ export default function TaskBoard() {
             status="todo"
             tasks={tasks}
             onStatusChange={handleStatusChange}
+            onDelete={handleDeleteClick}
           />
           <TaskColumn
             title="In Progress"
             status="in-progress"
             tasks={tasks}
             onStatusChange={handleStatusChange}
+            onDelete={handleDeleteClick}
           />
           <TaskColumn
             title="Done"
             status="done"
             tasks={tasks}
             onStatusChange={handleStatusChange}
+            onDelete={handleDeleteClick}
           />
         </div>
       </div>
+
+      <ConfirmDialog
+        isOpen={deleteDialogOpen}
+        title="Delete Task"
+        message="Are you sure you want to delete this task? This action cannot be undone."
+        confirmText="Delete"
+        cancelText="Cancel"
+        onConfirm={handleDeleteConfirm}
+        onCancel={handleDeleteCancel}
+      />
     </div>
   );
 }

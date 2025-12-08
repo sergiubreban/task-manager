@@ -6,9 +6,10 @@ interface TaskColumnProps {
   status: TaskStatus;
   tasks: Task[];
   onStatusChange: (taskId: string, newStatus: TaskStatus) => void;
+  onDelete: (taskId: string) => void;
 }
 
-export default function TaskColumn({ title, status, tasks, onStatusChange }: TaskColumnProps) {
+export default function TaskColumn({ title, status, tasks, onStatusChange, onDelete }: TaskColumnProps) {
   const filteredTasks = tasks.filter(task => task.status === status);
 
   const columnColors = {
@@ -36,6 +37,7 @@ export default function TaskColumn({ title, status, tasks, onStatusChange }: Tas
                 key={task.id}
                 task={task}
                 onStatusChange={onStatusChange}
+                onDelete={onDelete}
               />
             ))
           )}

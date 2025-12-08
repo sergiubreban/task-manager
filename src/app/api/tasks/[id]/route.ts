@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { updateTask, getTaskById } from '@/lib/mock-data';
+import { updateTask, getTaskById, deleteTask } from '@/lib/mock-data';
 import { UpdateTaskInput } from '@/types/task';
 
 interface RouteParams {
@@ -67,6 +67,43 @@ export async function PATCH(
   } catch {
     return NextResponse.json(
       { error: 'Failed to update task' },
+      { status: 500 }
+    );
+  }
+}
+
+export async function DELETE(
+  _request: NextRequest,
+  { params }: RouteParams
+) {
+  try {
+    const { id } = await params;
+
+    // Check if task exists
+    const existingTask = getTaskById(id);
+    if (!existingTask) {
+      return NextResponse.json(
+        { error: 'Task not found' },
+        { status: 404 }
+      );
+    }
+
+    const deleted = deleteTask(id);
+
+    if (!deleted) {
+      return NextResponse.json(
+        { error: 'Failed to delete task' },
+        { status: 500 }
+      );
+    }
+
+    return NextResponse.json(
+      { message: 'Task deleted successfully' },
+      { status: 200 }
+    );
+  } catch {
+    return NextResponse.json(
+      { error: 'Failed to delete task' },
       { status: 500 }
     );
   }
