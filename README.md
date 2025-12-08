@@ -2,6 +2,12 @@
 
 A task management board built with Next.js, TypeScript, and Tailwind CSS.
 
+# Demo 
+
+https://github.com/user-attachments/assets/851283ff-30a2-40aa-9f5a-cc00e9d7664d
+
+
+
 ## Setup Instructions
 
 1. Install dependencies:
