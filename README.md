@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Task Board Application
 
-## Getting Started
+A task management board built with Next.js, TypeScript, and Tailwind CSS.
 
-First, run the development server:
+## Setup Instructions
 
+1. Install dependencies:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Run the development server:
+```bash
+npm run dev
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Open [http://localhost:3000](http://localhost:3000) with your browser to see the application.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Features
 
-## Learn More
+- Task management across three columns (To Do, In Progress, Done)
+- Search functionality to filter tasks
+- Add, edit, update status and delete tasks
+- Server-side in-memory persistence
+- Responsive design
 
-To learn more about Next.js, take a look at the following resources:
+## Assumptions and Trade-offs
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **In-Memory Storage**: Used server-side in-memory storage (via `globalThis`) instead of a database. Data persists across requests while the server is running, but is lost on server restart. A production application would use a proper database (PostgreSQL, MongoDB, etc.).
+- **Backend API**: Implemented Next.js API routes for CRUD operations, but without a persistent database layer (only persists while you have the server running).
+- **Styling**: Used Tailwind CSS for rapid UI development with utility classes.
+- **No Authentication**: The application doesn't include user authentication or multi-user support.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## What Would Be Improved With More Time
 
-## Deploy on Vercel
+- **Backend Integration**: Add a proper backend API with database persistence
+- **User Authentication**: Implement user accounts and authentication
+- **Task Details**: Add more task properties (due date, priority, assignees, tags)
+- **Filtering and Sorting**: Enhanced filtering options beyond search (by date, priority, etc.)
+- **Task History**: Track task changes and show activity history
+- **Keyboard Navigation**: Improve accessibility with keyboard shortcuts
+- **Animations**: Add smoother transitions and micro-interactions
+- **Testing**: Add comprehensive unit and integration tests
+- **Optimistic Updates**: Better loading states and error handling
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Approximate Time Spent
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+3 hours +
+
+## Tech Stack
+
+- [Next.js](https://nextjs.org) - React framework
+- [TypeScript](https://www.typescriptlang.org/) - Type safety
+- [Tailwind CSS](https://tailwindcss.com/) - Styling
