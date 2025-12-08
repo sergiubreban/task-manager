@@ -14,6 +14,7 @@ export default function TaskBoard() {
   const [error, setError] = useState('');
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [taskToDelete, setTaskToDelete] = useState<string | null>(null);
+  const [searchQuery, setSearchQuery] = useState('');
 
   const fetchTasks = async () => {
     try {
@@ -90,6 +91,10 @@ export default function TaskBoard() {
     setTaskToDelete(null);
   };
 
+  const filteredTasks = tasks.filter(task =>
+    task.title.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
   if (isLoading) {
     return <Loading />;
   }
@@ -110,25 +115,41 @@ export default function TaskBoard() {
           <CreateTaskForm onTaskCreated={fetchTasks} />
         </div>
 
+        <div className="mb-6">
+          <div className="max-w-md">
+            <label htmlFor="search" className="block text-sm font-medium text-gray-300 mb-2">
+              Search tasks by title
+            </label>
+            <input
+              id="search"
+              type="text"
+              placeholder="Search tasks..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-gray-100 placeholder-gray-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+            />
+          </div>
+        </div>
+
         <div className="flex gap-6 flex-wrap lg:flex-nowrap">
           <TaskColumn
             title="To Do"
             status="todo"
-            tasks={tasks}
+            tasks={filteredTasks}
             onStatusChange={handleStatusChange}
             onDelete={handleDeleteClick}
           />
           <TaskColumn
             title="In Progress"
             status="in-progress"
-            tasks={tasks}
+            tasks={filteredTasks}
             onStatusChange={handleStatusChange}
             onDelete={handleDeleteClick}
           />
           <TaskColumn
             title="Done"
             status="done"
-            tasks={tasks}
+            tasks={filteredTasks}
             onStatusChange={handleStatusChange}
             onDelete={handleDeleteClick}
           />
