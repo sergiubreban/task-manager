@@ -19,7 +19,7 @@ export default function TaskColumn({ title, status, tasks, onStatusChange, onDel
   };
 
   return (
-    <div className="flex-1 min-w-[300px]">
+    <div className="flex-1">
       <div className={`rounded-lg border-2 ${columnColors[status]} p-4 h-full`}>
         <div className="mb-4">
           <h2 className="text-xl font-bold text-gray-100 mb-1">{title}</h2>
